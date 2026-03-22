@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://main"]
+
+[ext_resource type="Script" uid="uid://dg235tq0d5ajr" path="res://scripts/main.gd" id="1_maingd"]
+[ext_resource type="Script" uid="uid://gk87l45f0y36" path="res://scripts/drop_controller.gd" id="2_0wfyh"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_sugp2"]
+b = Vector2(0, 820)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_0wfyh"]
+b = Vector2(0, 820)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(440, 10)
+
+[node name="Main" type="Node2D" unique_id=1141089727]
+script = ExtResource("1_maingd")
+
+[node name="GameWorld" type="Node2D" parent="." unique_id=2144078996]
+
+[node name="WallLeft" type="StaticBody2D" parent="GameWorld" unique_id=752321508]
+position = Vector2(20, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameWorld/WallLeft" unique_id=1207982267]
+shape = SubResource("SegmentShape2D_sugp2")
+
+[node name="WallRight" type="StaticBody2D" parent="GameWorld" unique_id=1475735756]
+position = Vector2(460, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameWorld/WallRight" unique_id=1788541781]
+shape = SubResource("SegmentShape2D_0wfyh")
+
+[node name="Floor" type="StaticBody2D" parent="GameWorld" unique_id=467336294]
+position = Vector2(0, 820)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameWorld/Floor" unique_id=1499431186]
+shape = SubResource("WorldBoundaryShape2D_sugp2")
+
+[node name="DangerLine" type="Area2D" parent="GameWorld" unique_id=902084002]
+position = Vector2(240, 160)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameWorld/DangerLine" unique_id=612549788]
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="ObjectContainer" type="Node2D" parent="GameWorld" unique_id=141225152]
+
+[node name="DropController" type="Node2D" parent="." unique_id=1115504765 node_paths=PackedStringArray("object_container")]
+script = ExtResource("2_0wfyh")
+object_container = NodePath("../GameWorld/ObjectContainer")
+
+[node name="DropLine" type="Line2D" parent="DropController" unique_id=302940391]
+width = 2.0
+default_color = Color(1, 1, 1, 0.5019608)

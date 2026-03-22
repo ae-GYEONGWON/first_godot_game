@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Write(docs/**)",
+      "Write(CURRENT_TASK.md)"
+    ],
+    "deny": [
+      "Write(src/**)",
+      "Write(*.gd)",
+      "Write(*.tscn)",
+      "Bash(*)"
+    ]
+  }
+}

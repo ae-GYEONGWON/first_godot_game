@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cdp78n7db1xgy"]
+
+[ext_resource type="Script" uid="uid://bmyebcmy6cvl6" path="res://scripts/merge_object.gd" id="1_lqtn7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wfyh"]
+friction = 0.5
+bounce = 0.2
+
+[node name="MergeObject" type="RigidBody2D"]
+physics_material_override = SubResource("PhysicsMaterial_0wfyh")
+script = ExtResource("1_lqtn7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
